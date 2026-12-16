@@ -1,7 +1,7 @@
 #!/usr/bin/zsh
 
 ### Job Parameters
-#SBATCH --account=lect0151
+#SBATCH --account=YOUR_ACCOUNT
 #SBATCH --ntasks=1
 #SBATCH -J eval_inat_vae_v1-3
 #SBATCH --gres=gpu:1
@@ -9,7 +9,7 @@
 #SBATCH --output=logs/eval_inat_vae_v1-3_-%J.log
 #SBATCH --mem=64G
 
-cd /hpcwork/lect0151/stablelofieditor/AudioLDM-training-finetuning
+cd /path/to/BirdAudioGenerator/AudioLDM-training-finetuning
 
 source .venv/bin/activate
 

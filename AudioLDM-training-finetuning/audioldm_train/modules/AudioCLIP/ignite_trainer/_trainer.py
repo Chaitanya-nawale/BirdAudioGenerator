@@ -35,14 +35,14 @@ from audioldm_train.modules.AudioCLIP.ignite_trainer import _interfaces
 
 VISDOM_HOST = 'localhost'
 VISDOM_PORT = 8097
-VISDOM_ENV_PATH = os.path.join('/hpcwork/wr356426/stablelofieditor/AudioLDM-training-finetuning/audioldm_train/modules/AudioCLIP', 'logs')
+VISDOM_ENV_PATH = os.path.join('/path/to/BirdAudioGenerator/AudioLDM-training-finetuning/audioldm_train/modules/AudioCLIP', 'logs')
 BATCH_TRAIN = 128
 BATCH_TEST = 1024
 WORKERS_TRAIN = 0
 WORKERS_TEST = 0
 EPOCHS = 100
 LOG_INTERVAL = 50
-SAVED_MODELS_PATH = os.path.join('/hpcwork/wr356426/stablelofieditor/AudioLDM-training-finetuning/audioldm_train/modules/AudioCLIP', 'saved_models')
+SAVED_MODELS_PATH = os.path.join('/path/to/BirdAudioGenerator/AudioLDM-training-finetuning/audioldm_train/modules/AudioCLIP', 'saved_models')
 
 
 def run(experiment_name: str,

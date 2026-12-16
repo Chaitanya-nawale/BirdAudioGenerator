@@ -1,7 +1,7 @@
 #!/usr/bin/zsh
 
 ### Job Parameters
-#SBATCH --account=lect0151
+#SBATCH --account=YOUR_ACCOUNT
 #SBATCH --partition=c23g
 #SBATCH --ntasks=1
 #SBATCH -J tr_audiocaps_s
@@ -10,7 +10,7 @@
 #SBATCH --output=log/audiocaps_s%j.log
 #SBATCH --mem=32G
 
-cd /hpcwork/lect0151/stablelofieditor/AudioLDM-training-finetuning
+cd /path/to/BirdAudioGenerator/AudioLDM-training-finetuning
 
 mkdir -p logs
 

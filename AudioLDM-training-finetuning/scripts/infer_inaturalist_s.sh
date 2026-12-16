@@ -1,7 +1,7 @@
 #!/usr/bin/zsh
 
 ### Job Parameters
-#SBATCH --account=lect0151
+#SBATCH --account=YOUR_ACCOUNT
 #SBATCH --partition=c23g
 #SBATCH --ntasks=1
 #SBATCH -J tr_inat_s
@@ -10,7 +10,7 @@
 #SBATCH --output=logs/inat_s_v1-1%j.log
 #SBATCH --mem=120G
 
-cd /hpcwork/lect0151/stablelofieditor/AudioLDM-training-finetuning
+cd /path/to/BirdAudioGenerator/AudioLDM-training-finetuning
 
 mkdir -p logs
 

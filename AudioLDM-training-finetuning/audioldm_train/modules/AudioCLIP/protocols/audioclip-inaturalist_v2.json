@@ -2,7 +2,7 @@
   "Visdom": {
     "host": "localhost",
     "port": 8097,
-    "env_path": "/hpcwork/wr356426/stablelofieditor/AudioLDM-training-finetuning/audioldm_train/modules/AudioCLIP/logs"
+    "env_path": "/path/to/BirdAudioGenerator/AudioLDM-training-finetuning/audioldm_train/modules/AudioCLIP/logs"
   },
   "Setup": {
     "name": "Multimodal-Audio",
@@ -40,7 +40,7 @@
   "Dataset": {
     "class": "utils.datasets.INaturalist",
     "args": {
-      "root": "/hpcwork/wr356426/stablelofieditor/AudioLDM-training-finetuning/audioldm_train/modules/AudioCLIP",
+      "root": "/path/to/BirdAudioGenerator/AudioLDM-training-finetuning/audioldm_train/modules/AudioCLIP",
       "sample_rate": 16000,
       "fold": 1,
       "mono": true,

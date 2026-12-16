@@ -1,7 +1,7 @@
 #!/usr/bin/zsh
 
 ### Job Parameters
-#SBATCH --account=lect0151
+#SBATCH --account=YOUR_ACCOUNT
 #SBATCH --partition=c23g
 #SBATCH --ntasks=1
 #SBATCH -J train_audiocaps

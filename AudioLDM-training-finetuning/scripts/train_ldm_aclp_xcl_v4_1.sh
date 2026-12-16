@@ -1,7 +1,7 @@
 #!/usr/bin/zsh
 
 ### Job Parameters
-#SBATCH --account=lect0151
+#SBATCH --account=YOUR_ACCOUNT
 #SBATCH --partition=c23g
 #SBATCH -J tr_ldm_xcl_v3
 #SBATCH --gres=gpu:2
@@ -10,7 +10,7 @@
 #SBATCH --time=24:00:00
 #SBATCH --output=logs/ldm_xcl_v3_1_%j.log
 
-cd /hpcwork/wr356426/stablelofieditor/AudioLDM-training-finetuning/
+cd /path/to/BirdAudioGenerator/AudioLDM-training-finetuning/
 
 source .venv/bin/activate
 

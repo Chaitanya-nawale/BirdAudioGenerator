@@ -1,7 +1,7 @@
 #!/usr/bin/zsh
 
 ### Job Parameters
-#SBATCH --account=lect0151
+#SBATCH --account=YOUR_ACCOUNT
 #SBATCH --partition=c23g
 #SBATCH --ntasks=1
 #SBATCH -J infer_ldm_aclp_xcl
@@ -10,7 +10,7 @@
 #SBATCH --output=logs/infer_ldm_aclp_xcl_%j.log
 #SBATCH --mem=120G
 
-cd /hpcwork/wr356426/stablelofieditor/AudioLDM-training-finetuning
+cd /path/to/BirdAudioGenerator/AudioLDM-training-finetuning
 
 source .venv/bin/activate
 

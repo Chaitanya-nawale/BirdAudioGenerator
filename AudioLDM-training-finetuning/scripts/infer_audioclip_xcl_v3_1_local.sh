@@ -8,7 +8,7 @@
 #SBATCH --output=logs/infer_ldm_aclp_xcl_%j.log
 #SBATCH --mem=120G
 
-cd /hpcwork/wr356426/stablelofieditor/AudioLDM-training-finetuning
+cd /path/to/BirdAudioGenerator/AudioLDM-training-finetuning
 
 source .venv/bin/activate
 

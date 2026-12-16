@@ -39,8 +39,8 @@ class INaturalist(td.Dataset):
         super(INaturalist, self).__init__()
 
         self.root = root
-        self.audio_root = "/hpcwork/ml132257/XCL/birds"
-        self.image_root = "/hpcwork/lect0151/stablelofieditor/training_data/inat_images/train"
+        self.audio_root = "/path/to/data/XCL/birds"
+        self.image_root = "/path/to/BirdAudioGenerator/training_data/inat_images/train"
         self.sample_rate = sample_rate
         self.train = train
         self.random_split_seed = None
