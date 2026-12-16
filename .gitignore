@@ -7,28 +7,6 @@ __pycache__/
 *.venv
 *.lock
 run_*.sh
-MMAudio/log/
-MMAudio/logs/
-MMAudio/data/
-MMAudio/examples/
-saves
-MMAudio/saves/
-MMAudio/weights/
-weights
-MMAudio/output/
-MMAudio/output
-MMAudio/pretrained/
-MMAudio/workspace/
-MMAudio/ext_weights/
-ext_weights
-MMAudio/.checkpoints/
-MMAudio/checkpoints/
-training/example_output/
-images/
-MMAudio/.python-version
-MMAudio/av-benchmark/
-MMAudio/tools/
-training_data/
 
 AudioLDM-training-finetuning/audioldm_train/modules/AudioCLIP/assets
 
