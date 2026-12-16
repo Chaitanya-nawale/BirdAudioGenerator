@@ -11,6 +11,32 @@ Wild bird sound recordings often suffer from background noise (wind, overlapping
 - **Text-to-Audio (`AudioLDM`):** Fine-tuned the 181M-parameter `audioldm-s-full` model (keeping the VAE and HiFi-GAN vocoder frozen) on iNaturalist Sounds (`iNat_s`) and BirdSet / Xeno-canto (`XCM`, `XCL`), using bird **common names** as prompts. Common names were chosen over scientific names because taxonomic updates introduce synonyms in iNaturalist metadata.
 - **Image-to-Audio (`AudioCLIP`):** Native AudioLDM uses CLAP (audio) and RoBERTa (text), which lack an image encoder. Replacing them with **AudioCLIP** (CLIP text/image encoders + ESResNeXt audio encoder) aligns all three modalities in a shared embedding space. After 36 epochs of fine-tuning AudioCLIP on `iNat_i-XCL_mod`, text-audio species matching accuracy improved from **0.26%** to **80.12%**, enabling image-conditioned audio generation at inference time.
 
+## Architecture Overview
+
+The pipeline replaces AudioLDM's native CLAP/RoBERTa encoders with **AudioCLIP** so the Latent Diffusion Model (LDM) can be trained on audio embeddings (`Eˣ`) and conditioned at inference time on either bird images (`Eᶻ`) or bird common-name text (`Eʸ`):
+
+```mermaid
+flowchart LR
+    subgraph Training["Training (Fine-Tuning LDM)"]
+        AX["Bird Audio x"] --> STFT["STFT + MelFB"]
+        STFT --> VAEE["VAE Encoder (Frozen)"]
+        VAEE -->|z₀| LDM
+        AX --> AC_A["AudioCLIP: ESResNeXt"]
+        AC_A -->|Audio Embedding Eˣ| LDM["Latent Diffusion UNet (Fine-tuned)"]
+    end
+
+    subgraph Inference["Sampling / Inference"]
+        IMG["Bird Image z"] --> AC_I["AudioCLIP: CLIP Image-Head"]
+        TXT["Bird Common Name y"] --> AC_T["AudioCLIP: CLIP Text-Head"]
+        AC_I -->|Image Embedding Eᶻ| LDM_I["Latent Diffusion UNet (DDIM + CFG)"]
+        AC_T -->|Text Embedding Eʸ| LDM_I
+        NOISE["Gaussian Noise z_N"] --> LDM_I
+        LDM_I -->|Denoised Latent ẑ₀| VAED["VAE Decoder (Frozen)"]
+        VAED -->|Mel-Spectrogram X̂| VOC["HiFi-GAN Vocoder (Frozen)"]
+        VOC --> OUT["Generated Bird Audio x̂"]
+    end
+```
+
 ---
 
 ## Datasets (After Preparation)
